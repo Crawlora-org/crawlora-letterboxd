@@ -1,0 +1,1379 @@
+{
+  "platform": "letterboxd",
+  "operationCount": 21,
+  "operationIds": [
+    "letterboxd-film",
+    "letterboxd-film-members",
+    "letterboxd-film-rating-histogram",
+    "letterboxd-film-reviews",
+    "letterboxd-film-similar",
+    "letterboxd-films",
+    "letterboxd-films-filters",
+    "letterboxd-list",
+    "letterboxd-lists",
+    "letterboxd-member",
+    "letterboxd-member-diary",
+    "letterboxd-member-film-activity",
+    "letterboxd-member-films",
+    "letterboxd-member-followers",
+    "letterboxd-member-following",
+    "letterboxd-member-lists",
+    "letterboxd-member-watchlist",
+    "letterboxd-options",
+    "letterboxd-person",
+    "letterboxd-popular",
+    "letterboxd-search"
+  ],
+  "methods": {
+    "film": "letterboxd-film",
+    "film_members": "letterboxd-film-members",
+    "film_rating_histogram": "letterboxd-film-rating-histogram",
+    "film_reviews": "letterboxd-film-reviews",
+    "film_similar": "letterboxd-film-similar",
+    "films": "letterboxd-films",
+    "films_filters": "letterboxd-films-filters",
+    "list": "letterboxd-list",
+    "lists": "letterboxd-lists",
+    "member": "letterboxd-member",
+    "member_diary": "letterboxd-member-diary",
+    "member_film_activity": "letterboxd-member-film-activity",
+    "member_films": "letterboxd-member-films",
+    "member_followers": "letterboxd-member-followers",
+    "member_following": "letterboxd-member-following",
+    "member_lists": "letterboxd-member-lists",
+    "member_watchlist": "letterboxd-member-watchlist",
+    "options": "letterboxd-options",
+    "person": "letterboxd-person",
+    "popular": "letterboxd-popular",
+    "search": "letterboxd-search"
+  },
+  "operations": {
+    "letterboxd-film": {
+      "id": "letterboxd-film",
+      "method": "GET",
+      "path": "/letterboxd/film/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "parasite-2019"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-film-members": {
+      "id": "letterboxd-film-members",
+      "method": "GET",
+      "path": "/letterboxd/film/{slug}/members",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "members",
+            "fans",
+            "likes"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "date",
+            "date-earliest",
+            "name",
+            "popular"
+          ]
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "caught-stealing"
+        },
+        {
+          "description": "Tab, default members",
+          "enum": [
+            "members",
+            "fans",
+            "likes"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "members and likes only; default date (newest first)",
+          "enum": [
+            "date",
+            "date-earliest",
+            "name",
+            "popular"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "members only: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5 or 5; an inclusive range like 3-4.5; or none",
+          "in": "query",
+          "name": "rating",
+          "type": "string",
+          "x-example": "3.5"
+        },
+        {
+          "description": "Page number, 25 rows a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-film-rating-histogram": {
+      "id": "letterboxd-film-rating-histogram",
+      "method": "GET",
+      "path": "/letterboxd/film/{slug}/rating-histogram",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "parasite-2019"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-film-reviews": {
+      "id": "letterboxd-film-reviews",
+      "method": "GET",
+      "path": "/letterboxd/film/{slug}/reviews",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "activity",
+            "added",
+            "added-earliest",
+            "entry-rating",
+            "entry-rating-lowest"
+          ]
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "parasite-2019"
+        },
+        {
+          "description": "Max reviews, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Sort, default activity",
+          "enum": [
+            "activity",
+            "added",
+            "added-earliest",
+            "entry-rating",
+            "entry-rating-lowest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Reviewer rating: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5 or 5; an inclusive range like 3-4.5; or none",
+          "in": "query",
+          "name": "rating",
+          "type": "string",
+          "x-example": "4"
+        },
+        {
+          "description": "Page number, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-film-similar": {
+      "id": "letterboxd-film-similar",
+      "method": "GET",
+      "path": "/letterboxd/film/{slug}/similar",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "parasite-2019"
+        },
+        {
+          "description": "Max films, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-films": {
+      "id": "letterboxd-films",
+      "method": "GET",
+      "path": "/letterboxd/films",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "popular",
+            "name",
+            "release",
+            "release-earliest",
+            "rating",
+            "rating-lowest",
+            "shortest",
+            "longest"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "decade",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "upcoming",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "service",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sort, default popular",
+          "enum": [
+            "popular",
+            "name",
+            "release",
+            "release-earliest",
+            "rating",
+            "rating-lowest",
+            "shortest",
+            "longest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Popularity window, only with sort popular",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "Genre slug from /letterboxd/films/filters",
+          "in": "query",
+          "name": "genre",
+          "type": "string",
+          "x-example": "drama"
+        },
+        {
+          "description": "Decade 1870s to 2020s",
+          "in": "query",
+          "name": "decade",
+          "type": "string",
+          "x-example": "2010s"
+        },
+        {
+          "description": "Release year 1850 to 2100",
+          "in": "query",
+          "name": "year",
+          "type": "string",
+          "x-example": "1999"
+        },
+        {
+          "description": "Only upcoming films",
+          "in": "query",
+          "name": "upcoming",
+          "type": "boolean"
+        },
+        {
+          "description": "Streaming service slug from /letterboxd/films/filters",
+          "in": "query",
+          "name": "service",
+          "type": "string",
+          "x-example": "apple-tv-plus-us"
+        },
+        {
+          "description": "Production country slug from /letterboxd/films/filters",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "japan"
+        },
+        {
+          "description": "Primary language slug",
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "japanese"
+        },
+        {
+          "description": "Page number, 72 films a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Max films returned from the page, 1 to 72, default 72",
+          "in": "query",
+          "maximum": 72,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-films-filters": {
+      "id": "letterboxd-films-filters",
+      "method": "GET",
+      "path": "/letterboxd/films/filters",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-list": {
+      "id": "letterboxd-list",
+      "method": "GET",
+      "path": "/letterboxd/list/{username}/{slug}",
+      "pathParams": [
+        "username",
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Username of the list's URL owner",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "official"
+        },
+        {
+          "description": "List slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "letterboxds-top-500-films"
+        },
+        {
+          "description": "Page number, 100 films a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-lists": {
+      "id": "letterboxd-lists",
+      "method": "GET",
+      "path": "/letterboxd/lists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "week",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Popularity window; omit for all time",
+          "enum": [
+            "week",
+            "month",
+            "year"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "Page number, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member": {
+      "id": "letterboxd-member",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-diary": {
+      "id": "letterboxd-member-diary",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/diary",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Only entries logged in this year, 1870 to 2100",
+          "in": "query",
+          "maximum": 2100,
+          "minimum": 1870,
+          "name": "year",
+          "type": "integer",
+          "x-example": 2026
+        },
+        {
+          "description": "Only entries logged in this month, 1 to 12; requires year",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer",
+          "x-example": 11
+        },
+        {
+          "description": "Page number, 50 entries a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-film-activity": {
+      "id": "letterboxd-member-film-activity",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/film/{slug}/activity",
+      "pathParams": [
+        "username",
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Letterboxd film slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "caught-stealing"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-films": {
+      "id": "letterboxd-member-films",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/films",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "films",
+            "likes"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "release",
+            "date",
+            "date-earliest",
+            "entry-rating",
+            "entry-rating-lowest",
+            "longest",
+            "name",
+            "popular",
+            "rated-date",
+            "rated-date-earliest",
+            "rating",
+            "rating-lowest",
+            "release-earliest",
+            "shortest",
+            "shuffle"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "decade",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "service",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Grid, default films",
+          "enum": [
+            "films",
+            "likes"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string"
+        },
+        {
+          "description": "Sort, default release",
+          "enum": [
+            "release",
+            "date",
+            "date-earliest",
+            "entry-rating",
+            "entry-rating-lowest",
+            "longest",
+            "name",
+            "popular",
+            "rated-date",
+            "rated-date-earliest",
+            "rating",
+            "rating-lowest",
+            "release-earliest",
+            "shortest",
+            "shuffle"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Genre slug from /letterboxd/films/filters",
+          "in": "query",
+          "name": "genre",
+          "type": "string",
+          "x-example": "drama"
+        },
+        {
+          "description": "Decade 1870s to 2020s",
+          "in": "query",
+          "name": "decade",
+          "type": "string",
+          "x-example": "2010s"
+        },
+        {
+          "description": "Streaming service slug from /letterboxd/films/filters",
+          "in": "query",
+          "name": "service",
+          "type": "string",
+          "x-example": "amazon-usa"
+        },
+        {
+          "description": "The member's rating: 0.5 to 5, a range like 3-4.5, or none",
+          "in": "query",
+          "name": "rating",
+          "type": "string",
+          "x-example": "4"
+        },
+        {
+          "description": "Page number, 72 films a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-followers": {
+      "id": "letterboxd-member-followers",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/followers",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Page number, 25 members a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-following": {
+      "id": "letterboxd-member-following",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/following",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Page number, 25 members a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-lists": {
+      "id": "letterboxd-member-lists",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/lists",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Page number, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-member-watchlist": {
+      "id": "letterboxd-member-watchlist",
+      "method": "GET",
+      "path": "/letterboxd/member/{username}/watchlist",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "added",
+            "added-earliest",
+            "name",
+            "popular",
+            "shuffle",
+            "release",
+            "release-earliest",
+            "rating",
+            "rating-lowest",
+            "shortest",
+            "longest",
+            "owner-diary",
+            "owner-diary-earliest",
+            "owner-rating",
+            "owner-rating-lowest"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "dave"
+        },
+        {
+          "description": "Sort: added (when added, newest first, default), added-earliest, name, popular, shuffle, release, release-earliest, rating, rating-lowest, shortest, longest, owner-diary, owner-diary-earliest, owner-rating or owner-rating-lowest",
+          "enum": [
+            "added",
+            "added-earliest",
+            "name",
+            "popular",
+            "shuffle",
+            "release",
+            "release-earliest",
+            "rating",
+            "rating-lowest",
+            "shortest",
+            "longest",
+            "owner-diary",
+            "owner-diary-earliest",
+            "owner-rating",
+            "owner-rating-lowest"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "name"
+        },
+        {
+          "description": "Page number, 28 films a page, default 1",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-options": {
+      "id": "letterboxd-options",
+      "method": "GET",
+      "path": "/letterboxd/options",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-person": {
+      "id": "letterboxd-person",
+      "method": "GET",
+      "path": "/letterboxd/person/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [
+        {
+          "name": "role",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "actor",
+            "director",
+            "writer",
+            "producer",
+            "executive-producer",
+            "editor",
+            "cinematography",
+            "composer",
+            "production-design",
+            "art-direction",
+            "costume-design",
+            "makeup",
+            "sound",
+            "visual-effects",
+            "special-effects",
+            "stunts",
+            "lighting",
+            "set-decoration",
+            "additional-directing",
+            "additional-photography",
+            "assistant-director",
+            "camera-operator",
+            "story",
+            "songs"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Letterboxd person slug",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "bong-joon-ho"
+        },
+        {
+          "description": "Credit role, default actor",
+          "enum": [
+            "actor",
+            "director",
+            "writer",
+            "producer",
+            "executive-producer",
+            "editor",
+            "cinematography",
+            "composer",
+            "production-design",
+            "art-direction",
+            "costume-design",
+            "makeup",
+            "sound",
+            "visual-effects",
+            "special-effects",
+            "stunts",
+            "lighting",
+            "set-decoration",
+            "additional-directing",
+            "additional-photography",
+            "assistant-director",
+            "camera-operator",
+            "story",
+            "songs"
+          ],
+          "in": "query",
+          "name": "role",
+          "type": "string"
+        },
+        {
+          "description": "Max films, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-popular": {
+      "id": "letterboxd-popular",
+      "method": "GET",
+      "path": "/letterboxd/popular",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "decade",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Popularity window, omit for all-time",
+          "enum": [
+            "day",
+            "week",
+            "month",
+            "year"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "Genre slug filter",
+          "in": "query",
+          "name": "genre",
+          "type": "string",
+          "x-example": "mystery"
+        },
+        {
+          "description": "Decade filter, e.g. 2010s",
+          "in": "query",
+          "name": "decade",
+          "type": "string",
+          "x-example": "2010s"
+        },
+        {
+          "description": "Max films, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "letterboxd-search": {
+      "id": "letterboxd-search",
+      "method": "GET",
+      "path": "/letterboxd/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "film"
+          ]
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "Parasite"
+        },
+        {
+          "description": "Optional result type filter",
+          "enum": [
+            "film"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Max results, default 10, max 50",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

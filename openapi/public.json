@@ -1,0 +1,3603 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.BrowseFilm": {
+      "properties": {
+        "average_rating": {
+          "description": "AverageRating is the member average out of 5 (data-average-rating); omitted when the film has no rating.",
+          "example": 4.52,
+          "type": "number"
+        },
+        "film_id": {
+          "description": "FilmID is Letterboxd's numeric film id from the poster's uid (\"film:117621\").",
+          "example": 117621,
+          "type": "integer"
+        },
+        "lid": {
+          "description": "LID is Letterboxd's short film id (the boxd.it code).",
+          "example": "4VZ8",
+          "type": "string"
+        },
+        "slug": {
+          "example": "parasite-2019",
+          "type": "string"
+        },
+        "title": {
+          "example": "Parasite",
+          "type": "string"
+        },
+        "uri": {
+          "example": "https://letterboxd.com/film/parasite-2019/",
+          "type": "string"
+        },
+        "year": {
+          "description": "Year is the release year printed after the title (\"Parasite (2019)\"); 0 when the poster has none.",
+          "example": 2019,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.CastCredit": {
+      "properties": {
+        "character": {
+          "description": "Character played, from the cast link's title. Omitted when Letterboxd shows none.",
+          "example": "Kim Ki-taek",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the actor.",
+          "example": "Song Kang-ho",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Letterboxd slug of the actor. Use it with the person endpoint.",
+          "example": "song-kang-ho",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.CountryValue": {
+      "properties": {
+        "code": {
+          "description": "Code is the ISO 3166-1 alpha-2 code the world map keys the country by.",
+          "example": "JP",
+          "type": "string"
+        },
+        "films": {
+          "description": "Films is the number of films produced by the country.",
+          "example": 16288,
+          "type": "integer"
+        },
+        "label": {
+          "example": "Japan",
+          "type": "string"
+        },
+        "slug": {
+          "example": "japan",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.CrewGroup": {
+      "properties": {
+        "people": {
+          "description": "People credited in the role.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.PersonCredit"
+          },
+          "type": "array"
+        },
+        "role": {
+          "description": "Role as the tab prints it, for example `Cinematography`.",
+          "example": "Assistant Directors",
+          "type": "string"
+        },
+        "role_slug": {
+          "description": "Role segment of the person URLs, for example `assistant-director`.",
+          "example": "assistant-director",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.DiaryEntry": {
+      "properties": {
+        "date": {
+          "description": "Date is the logged date, YYYY-MM-DD, from the day link of the row.",
+          "example": "2026-11-27",
+          "type": "string"
+        },
+        "entry_uri": {
+          "description": "EntryURI is the member's own entry page for the film.",
+          "type": "string"
+        },
+        "film_id": {
+          "example": 1334339,
+          "type": "integer"
+        },
+        "has_review": {
+          "description": "HasReview says the row carries a review.",
+          "type": "boolean"
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Rating is the member's rating of this viewing in stars (half-star steps); omitted when unrated.",
+          "example": 4,
+          "type": "number"
+        },
+        "release_year": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "review_uri": {
+          "description": "ReviewURI is the review link of the row, when it has one.",
+          "type": "string"
+        },
+        "rewatch": {
+          "description": "Rewatch says the viewing is marked as a rewatch.",
+          "type": "boolean"
+        },
+        "slug": {
+          "example": "the-further-mis-adventures-of-cliff-booth",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title is the film title as the row prints it.",
+          "example": "The Further Mis-Adventures of Cliff Booth",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "viewing_id": {
+          "description": "ViewingID is Letterboxd's viewing (diary entry) id.",
+          "example": 1604899243,
+          "type": "integer"
+        },
+        "viewing_number": {
+          "description": "ViewingNumber is the film's viewing counter parsed from the likes link (2 on a second viewing); 0 when absent.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ExternalLink": {
+      "properties": {
+        "name": {
+          "description": "Site as printed, for example `IMDb` or `TMDB`.",
+          "example": "IMDb",
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute URL.",
+          "example": "http://www.imdb.com/title/tt6751668/maindetails",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmMember": {
+      "properties": {
+        "activity_url": {
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "rating": {
+          "example": 3.5,
+          "type": "number"
+        },
+        "review_url": {
+          "description": "ReviewURL is the member's review of this film, or their list of\nreviews of it when they reviewed it more than once.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmMemberCounts": {
+      "properties": {
+        "fans": {
+          "type": "integer"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "lists": {
+          "type": "integer"
+        },
+        "members": {
+          "type": "integer"
+        },
+        "reviews": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmMembersOptions": {
+      "properties": {
+        "default_sort": {
+          "type": "string"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "rating_none": {
+          "type": "string"
+        },
+        "rating_range": {
+          "type": "string"
+        },
+        "rating_types": {
+          "description": "RatingTypes lists the tabs that accept a rating filter.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rating_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts_by_type": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "description": "SortsByType lists the sorts each tab accepts; an empty list means the\ntab has no sort menu.",
+          "type": "object"
+        },
+        "types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmMembersResponse": {
+      "properties": {
+        "counts": {
+          "$ref": "#/definitions/letterboxd.FilmMemberCounts"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmMember"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmRating": {
+      "properties": {
+        "average": {
+          "description": "Average Letterboxd member rating, out of 5.",
+          "example": 4.52,
+          "type": "number"
+        },
+        "count": {
+          "description": "Number of member ratings behind the average.",
+          "example": 5553202,
+          "type": "integer"
+        },
+        "review_count": {
+          "description": "Number of written reviews. Omitted when Letterboxd shows none.",
+          "example": 740173,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmRef": {
+      "properties": {
+        "slug": {
+          "description": "Letterboxd film slug. Use it with the film endpoint for full detail.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the film.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Link to the film's page on Letterboxd.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmRelease": {
+      "properties": {
+        "certification": {
+          "description": "Age certification shown for the release.",
+          "example": "12",
+          "type": "string"
+        },
+        "country": {
+          "description": "Country of the release.",
+          "example": "France",
+          "type": "string"
+        },
+        "date": {
+          "description": "Release date as printed, for example `21 May 2019`.",
+          "example": "21 May 2019",
+          "type": "string"
+        },
+        "note": {
+          "description": "Release note, for example the festival.",
+          "example": "Cannes Film Festival",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmResponse": {
+      "properties": {
+        "alternative_titles": {
+          "description": "Alternative titles of the Details tab, in the order Letterboxd prints them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "cast": {
+          "description": "Cast members of the film, up to 25 credits.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.PersonCredit"
+          },
+          "type": "array"
+        },
+        "cast_credits": {
+          "description": "Every cast member of the film page's Cast tab with the character played. `cast`\nkeeps the JSON-LD list capped at 25; this one is complete (86 for Parasite).",
+          "items": {
+            "$ref": "#/definitions/letterboxd.CastCredit"
+          },
+          "type": "array"
+        },
+        "countries": {
+          "description": "Countries the film was made in.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "crew": {
+          "description": "Every role of the Crew tab with the people credited in it.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.CrewGroup"
+          },
+          "type": "array"
+        },
+        "directors": {
+          "description": "Directors of the film.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.PersonCredit"
+          },
+          "type": "array"
+        },
+        "external_links": {
+          "description": "Links to the film on IMDb and TMDB from the page footer.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.ExternalLink"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "description": "Genres of the film.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "languages": {
+          "description": "Languages used in the film, as Letterboxd lists them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "poster_url": {
+          "description": "URL of the film's poster image.",
+          "type": "string"
+        },
+        "primary_language": {
+          "description": "Primary language of the Details tab.",
+          "example": "Korean",
+          "type": "string"
+        },
+        "production_companies": {
+          "description": "Names of the production companies behind the film.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/letterboxd.FilmRating"
+            }
+          ],
+          "description": "Aggregate Letterboxd member rating. Omitted when the film has no ratings."
+        },
+        "release_date": {
+          "description": "Release date of the film, in YYYY-MM-DD format.",
+          "example": "2019-05-21",
+          "type": "string"
+        },
+        "releases": {
+          "description": "Releases tab, by release type: premiere, theatrical, digital, physical, TV.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.ReleaseGroup"
+          },
+          "type": "array"
+        },
+        "runtime_minutes": {
+          "description": "Running time of the film in minutes.",
+          "example": 133,
+          "type": "integer"
+        },
+        "slug": {
+          "description": "Letterboxd film slug, for example `parasite-2019`. Use it with the film endpoints.",
+          "example": "parasite-2019",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "spoken_languages": {
+          "description": "Spoken languages of the Details tab.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "studios": {
+          "description": "Studios of the Details tab.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.NamedLink"
+          },
+          "type": "array"
+        },
+        "synopsis": {
+          "description": "Short plot synopsis of the film.",
+          "type": "string"
+        },
+        "themes": {
+          "description": "Themes and mini-themes of the Genres tab (the trailing \"Show All\" link is not one).",
+          "items": {
+            "$ref": "#/definitions/letterboxd.NamedLink"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Title of the film.",
+          "example": "Parasite",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Link to the film's page on Letterboxd.",
+          "type": "string"
+        },
+        "year": {
+          "description": "Year the film was released.",
+          "example": 2019,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmsFiltersResponse": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.CountryValue"
+          },
+          "type": "array"
+        },
+        "decades": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilterValue"
+          },
+          "type": "array"
+        },
+        "genres": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilterValue"
+          },
+          "type": "array"
+        },
+        "language_note": {
+          "description": "LanguageNote says where language slugs come from: there is no language directory page.",
+          "type": "string"
+        },
+        "periods": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "services": {
+          "description": "Services are the streaming services of the visitor's region menu (the US menu: Amazon, Amazon Video, Apple TV, Apple TV Store).",
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilterValue"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilterValue"
+          },
+          "type": "array"
+        },
+        "upcoming": {
+          "description": "Upcoming reports whether the Decade menu offers the Upcoming entry.",
+          "type": "boolean"
+        },
+        "year_max": {
+          "type": "integer"
+        },
+        "year_min": {
+          "description": "YearMin and YearMax bound the accepted year filter.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilmsResponse": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "decade": {
+          "type": "string"
+        },
+        "films": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.BrowseFilm"
+          },
+          "type": "array"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "heading": {
+          "description": "Heading is Letterboxd's own sentence for the filter, for example \"There are 16,288 dramatic films produced by Japan.\"",
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "period": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "description": "Total is the \"There are N films\" count of the whole filtered set; 0 when the page did not print one.",
+          "example": 16288,
+          "type": "integer"
+        },
+        "upcoming": {
+          "type": "boolean"
+        },
+        "year": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.FilterValue": {
+      "properties": {
+        "label": {
+          "example": "Drama",
+          "type": "string"
+        },
+        "slug": {
+          "example": "drama",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListEntry": {
+      "properties": {
+        "entry_id": {
+          "description": "EntryID is the numeric id of the list entry (filmListEntry:N).",
+          "example": 4628479055,
+          "type": "integer"
+        },
+        "owner_rating": {
+          "description": "OwnerRating is the list owner's own rating of the film in stars (half-star steps); omitted when unrated.",
+          "example": 4.5,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the number the list prints for ranked lists; 0 for unranked lists.",
+          "example": 1,
+          "type": "integer"
+        },
+        "slug": {
+          "example": "harakiri",
+          "type": "string"
+        },
+        "title": {
+          "example": "Harakiri",
+          "type": "string"
+        },
+        "uri": {
+          "example": "https://letterboxd.com/film/harakiri/",
+          "type": "string"
+        },
+        "year": {
+          "example": 1962,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListOwner": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Official Lists",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://letterboxd.com/official/",
+          "type": "string"
+        },
+        "username": {
+          "example": "official",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListResponse": {
+      "properties": {
+        "clones": {
+          "example": 4811,
+          "type": "integer"
+        },
+        "description": {
+          "description": "Description is the list's note text (plain text, paragraphs separated by blank lines).",
+          "type": "string"
+        },
+        "description_html": {
+          "description": "DescriptionHTML is the note as Letterboxd serves it, including links.",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListEntry"
+          },
+          "type": "array"
+        },
+        "film_count": {
+          "description": "FilmCount is the number of films in the whole list (from the page description).",
+          "example": 500,
+          "type": "integer"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "id": {
+          "example": 207314,
+          "type": "integer"
+        },
+        "likes": {
+          "description": "Likes is the exact like count; Clones the exact number of times the list was cloned.",
+          "example": 456166,
+          "type": "integer"
+        },
+        "owners": {
+          "description": "Owners are the credited members; lists can have several.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListOwner"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_count": {
+          "description": "PageCount is the last page number shown in the pagination, when it lists one.",
+          "example": 5,
+          "type": "integer"
+        },
+        "published_at": {
+          "description": "PublishedAt and UpdatedAt are RFC 3339 instants from the page.",
+          "example": "2013-11-08T10:38:22.466Z",
+          "type": "string"
+        },
+        "ranked": {
+          "type": "boolean"
+        },
+        "short_url": {
+          "description": "ShortURL is the boxd.it link of the list.",
+          "example": "https://boxd.it/8HjM",
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListTag"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated_at": {
+          "example": "2026-11-23T15:18:02.611Z",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListSummary": {
+      "properties": {
+        "comments": {
+          "example": "36K",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description is the card's note text, truncated by Letterboxd to a few lines.",
+          "type": "string"
+        },
+        "film_count": {
+          "description": "FilmCount is the number of films in the list.",
+          "example": 500,
+          "type": "integer"
+        },
+        "id": {
+          "description": "ID is Letterboxd's numeric list id (data-film-list-id).",
+          "example": 207314,
+          "type": "integer"
+        },
+        "likes": {
+          "description": "Likes and Comments are the counts as the card prints them, abbreviated above 999 (\"456K\").",
+          "example": "456K",
+          "type": "string"
+        },
+        "owners": {
+          "description": "Owners are the credited members; the first is the list's URL owner.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListOwner"
+          },
+          "type": "array"
+        },
+        "preview_films": {
+          "description": "PreviewFilms are the posters of the card's overlapped strip (the first films of the list).",
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmRef"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "letterboxds-top-500-films",
+          "type": "string"
+        },
+        "title": {
+          "example": "Letterboxd's Top 500 Films",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://letterboxd.com/official/list/letterboxds-top-500-films/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListTag": {
+      "properties": {
+        "name": {
+          "example": "all time",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://letterboxd.com/official/tag/all-time/lists/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ListsResponse": {
+      "properties": {
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "period": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberDiaryResponse": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.DiaryEntry"
+          },
+          "type": "array"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberFilm": {
+      "properties": {
+        "film_id": {
+          "description": "FilmID is Letterboxd's numeric film id (the poster's film:N uid).",
+          "example": 51540,
+          "type": "integer"
+        },
+        "liked": {
+          "description": "Liked says the member liked the film.",
+          "type": "boolean"
+        },
+        "rating": {
+          "description": "Rating is the member's own rating in stars (half-star steps); omitted when the member did not rate the film.",
+          "example": 4.5,
+          "type": "number"
+        },
+        "slug": {
+          "example": "parasite-2019",
+          "type": "string"
+        },
+        "title": {
+          "example": "Parasite",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "year": {
+          "example": 2019,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberFilmActivityEntry": {
+      "properties": {
+        "action": {
+          "description": "Action is Letterboxd's own verb phrase for the row, e.g. \"reviewed and\nrated\", \"watched, liked and rated\", \"liked\", \"added to their watchlist\".",
+          "type": "string"
+        },
+        "logged_at": {
+          "description": "LoggedAt is when the action happened on Letterboxd (RFC 3339).",
+          "example": "2026-11-27T03:34:08.242Z",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Rating is the stars this member gave in this action, if any (0.5-5).",
+          "example": 3.5,
+          "type": "number"
+        },
+        "review_author": {
+          "description": "ReviewAuthor and ReviewRating describe another member's review when the\naction is liking that review (\"liked Jake's ★★★ review of ...\").",
+          "example": "Jake",
+          "type": "string"
+        },
+        "review_rating": {
+          "example": 3,
+          "type": "number"
+        },
+        "summary": {
+          "description": "Summary is the row's full sentence, e.g.\n\"watched, liked and rated Caught Stealing ★★★½ on Thursday Nov 26, 2026\".",
+          "type": "string"
+        },
+        "target_url": {
+          "description": "TargetURL is what the action refers to: the member's entry for the\nfilm, or another member's review when they liked a review.",
+          "type": "string"
+        },
+        "watched_on": {
+          "description": "WatchedOn is the diary date shown in the row (\"Nov 26, 2026\"), when the\naction logged a viewing.",
+          "example": "Nov 26, 2026",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberFilmActivityResponse": {
+      "properties": {
+        "entries": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.MemberFilmActivityEntry"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberFilmsResponse": {
+      "properties": {
+        "decade": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "films": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.MemberFilm"
+          },
+          "type": "array"
+        },
+        "genre": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "description": "Total is the count the page heading prints for the unfiltered grid (\"2,623 films\"); 0 when absent.",
+          "example": 2623,
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        },
+        "view": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberFollowersResponse": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.MemberPerson"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "relation": {
+          "description": "Relation is followers or following.",
+          "example": "followers",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberListsResponse": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.ListSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberPerson": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "display_name": {
+          "example": "Fiona",
+          "type": "string"
+        },
+        "films_liked": {
+          "type": "integer"
+        },
+        "films_watched": {
+          "description": "FilmsWatched, Lists and FilmsLiked are the three table stat columns.",
+          "type": "integer"
+        },
+        "followers": {
+          "description": "Followers and Following are the counts under the member's name.",
+          "type": "integer"
+        },
+        "following": {
+          "type": "integer"
+        },
+        "lists": {
+          "type": "integer"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "username": {
+          "example": "flazz103",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberResponse": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "films_this_year": {
+          "type": "integer"
+        },
+        "films_watched": {
+          "type": "integer"
+        },
+        "followers": {
+          "type": "integer"
+        },
+        "following": {
+          "type": "integer"
+        },
+        "lists": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.MemberWatchlistResponse": {
+      "properties": {
+        "display_name": {
+          "type": "string"
+        },
+        "films": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.WatchlistFilm"
+          },
+          "type": "array"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 603,
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.NamedLink": {
+      "properties": {
+        "name": {
+          "description": "Label as printed.",
+          "example": "Barunson E&A",
+          "type": "string"
+        },
+        "path": {
+          "description": "Letterboxd path of the link target.",
+          "example": "/studio/barunson-ea/",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.OptionsResponse": {
+      "properties": {
+        "film_members": {
+          "$ref": "#/definitions/letterboxd.FilmMembersOptions"
+        },
+        "reviews": {
+          "$ref": "#/definitions/letterboxd.ReviewsOptions"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.PersonCredit": {
+      "properties": {
+        "name": {
+          "description": "Name of the person.",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Letterboxd slug of the person. Use it with the person endpoint.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.PersonResponse": {
+      "properties": {
+        "films": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmRef"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.PopularResponse": {
+      "properties": {
+        "decade": {
+          "description": "Decade filter that was applied, for example `2010s`. Omitted when none was set.",
+          "type": "string"
+        },
+        "films": {
+          "description": "Films in the chart, most popular first.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmRef"
+          },
+          "type": "array"
+        },
+        "genre": {
+          "description": "Genre filter that was applied. Omitted when none was set.",
+          "type": "string"
+        },
+        "period": {
+          "description": "Time window of the chart: `day`, `week`, `month` or `year`. Omitted for the all-time chart.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.RatingBucket": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "percent": {
+          "type": "integer"
+        },
+        "stars": {
+          "example": 4.5,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.RatingHistogramResponse": {
+      "properties": {
+        "buckets": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.RatingBucket"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_ratings": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ReleaseGroup": {
+      "properties": {
+        "releases": {
+          "description": "Releases of that type in the tab's order.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmRelease"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Release type as printed: Premiere, Theatrical limited, Theatrical, Digital, Physical or TV.",
+          "example": "Theatrical",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.Review": {
+      "properties": {
+        "comment_count": {
+          "type": "integer"
+        },
+        "contains_spoilers": {
+          "type": "boolean"
+        },
+        "date": {
+          "example": "2019-08-14",
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "like_count": {
+          "type": "integer"
+        },
+        "liked": {
+          "type": "boolean"
+        },
+        "rating": {
+          "example": 4.5,
+          "type": "number"
+        },
+        "text": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ReviewsOptions": {
+      "properties": {
+        "default_sort": {
+          "type": "string"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "rating_none": {
+          "type": "string"
+        },
+        "rating_range": {
+          "type": "string"
+        },
+        "rating_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ReviewsResponse": {
+      "properties": {
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/letterboxd.Review"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.SearchResponse": {
+      "properties": {
+        "query": {
+          "description": "Search text that was run.",
+          "type": "string"
+        },
+        "results": {
+          "description": "Search hits, one item per film, person, list or tag.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.SearchResult"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Result type the search was limited to, `film`. Omitted for a mixed search.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.SearchResult": {
+      "properties": {
+        "owner": {
+          "description": "Username of the member who made the list. Present for list hits.",
+          "type": "string"
+        },
+        "role": {
+          "description": "Role of the person, `actor` or `director`. Present for person hits.",
+          "example": "director",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Letterboxd slug of the film or person. Present for film and person hits.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the film or list, name of the person, or the tag.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of hit: `film`, `person`, `list` or `tag`.",
+          "example": "film",
+          "type": "string"
+        },
+        "uri": {
+          "description": "Link to the hit's page on Letterboxd.",
+          "type": "string"
+        },
+        "year": {
+          "description": "Year the film was released. Present for film hits.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.SimilarResponse": {
+      "properties": {
+        "films": {
+          "description": "Films Letterboxd lists as similar.",
+          "items": {
+            "$ref": "#/definitions/letterboxd.FilmRef"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Slug of the film the similar films are for.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.WatchlistFilm": {
+      "properties": {
+        "film_id": {
+          "example": 1334339,
+          "type": "integer"
+        },
+        "lid": {
+          "description": "LID is Letterboxd's short film id (the poster's lid).",
+          "example": "TZdY",
+          "type": "string"
+        },
+        "slug": {
+          "example": "your-mother-your-mother-your-mother",
+          "type": "string"
+        },
+        "title": {
+          "example": "Your Mother Your Mother Your Mother",
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "year": {
+          "example": 2026,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.filmMembersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.FilmMembersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.filmResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.FilmResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.filmsFiltersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.FilmsFiltersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.filmsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.FilmsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.listResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.ListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.listsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.ListsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberDiaryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberDiaryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberFilmActivityResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberFilmActivityResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberFilmsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberFilmsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberFollowersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberFollowersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberFollowingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberFollowersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberListsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberListsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.memberWatchlistResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.MemberWatchlistResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.optionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.OptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.personResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.PersonResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.popularResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.PopularResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.ratingHistogramResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.RatingHistogramResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "letterboxd.similarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/letterboxd.SimilarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/letterboxd/film/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Letterboxd film: synopsis, director, cast (the schema.org list, capped at 25), genres, countries, languages, runtime, and aggregate member rating. It also returns the page's tab panels: every cast credit with the character (`cast_credits`), the full crew by role (`crew`), studios, primary and spoken languages, alternative titles, themes, releases by type, and the IMDb and TMDB links.",
+        "operationId": "letterboxd-film",
+        "parameters": [
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "parasite-2019"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.filmResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd film",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/film/{slug}/members": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (25 rows) of a film's member table, the same list as the film's Members, Fans and Likes tabs on letterboxd.com. `type` is `members` (everyone who logged the film, default), `fans` (members with it among their four favourite films) or `likes`. On `members` and `likes`, `sort` is `date` (when added, newest first, default), `date-earliest`, `name` or `popular`; the fans tab has no sort. On `members` only, `rating` filters by the member's star rating: one value from 0.5 to 5 in half stars, an inclusive range like `3-4.5`, or `none` for members who logged it without rating it. Each row has the username, display name, avatar, rating, liked flag, a link to their review (or reviews) of the film and a link to their activity for the film, which `/letterboxd/member/{username}/film/{slug}/activity` returns. `counts` has the totals from the film's tabs and `has_next_page` says whether `page` + 1 exists. All values are listed by `/letterboxd/options`.",
+        "operationId": "letterboxd-film-members",
+        "parameters": [
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "caught-stealing"
+          },
+          {
+            "description": "Tab, default members",
+            "enum": [
+              "members",
+              "fans",
+              "likes"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "members and likes only; default date (newest first)",
+            "enum": [
+              "date",
+              "date-earliest",
+              "name",
+              "popular"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "members only: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5 or 5; an inclusive range like 3-4.5; or none",
+            "in": "query",
+            "name": "rating",
+            "type": "string",
+            "x-example": "3.5"
+          },
+          {
+            "description": "Page number, 25 rows a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.filmMembersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the members who logged, favourited or liked a Letterboxd film",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/film/{slug}/rating-histogram": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a film's full star-rating distribution (0.5 to 5.0 in half-star buckets) with counts and percentages.",
+        "operationId": "letterboxd-film-rating-histogram",
+        "parameters": [
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "parasite-2019"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.ratingHistogramResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd film's rating distribution",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/film/{slug}/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns reviews of a Letterboxd film by `slug`, one page of the film's reviews tab (12 a page), up to `limit` (default 10, max 50). `sort` is `activity` (review activity, default), `added` (newest first), `added-earliest`, `entry-rating` (highest rated first) or `entry-rating-lowest`. `rating` filters by the reviewer's star rating: one value from 0.5 to 5 in half stars, an inclusive range like `3-4.5`, or `none`. `page` pages through the tab; `has_next_page` says whether another page exists. Each review has the username, display name, rating from 0.5 to 5.0 when the reviewer gave one, liked flag, date, text, spoiler flag, and like and comment counts. All values are listed by `/letterboxd/options`.",
+        "operationId": "letterboxd-film-reviews",
+        "parameters": [
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "parasite-2019"
+          },
+          {
+            "description": "Max reviews, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Sort, default activity",
+            "enum": [
+              "activity",
+              "added",
+              "added-earliest",
+              "entry-rating",
+              "entry-rating-lowest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Reviewer rating: 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5 or 5; an inclusive range like 3-4.5; or none",
+            "in": "query",
+            "name": "rating",
+            "type": "string",
+            "x-example": "4"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd film's popular reviews",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/film/{slug}/similar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists films Letterboxd recommends as similar to the film given by `slug`, up to `limit` (default 10, max 50). Each film has its `slug`, title and Letterboxd URL. Use the slug to look up that film's details.",
+        "operationId": "letterboxd-film-similar",
+        "parameters": [
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "parasite-2019"
+          },
+          {
+            "description": "Max films, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.similarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get films similar to a Letterboxd film",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/films": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (72 films) of the letterboxd.com /films/ browse grid for any combination of sort, popularity window, genre, decade or year or upcoming, streaming service, production country and language. Each film has its slug, title, year, URL, member average rating, Letterboxd film id and short id; `total` and `heading` are Letterboxd's own \"There are N films\" sentence for the filtered set, and `has_next_page` says whether `page` + 1 exists. `sort` is `popular` (default; add `period` day, week, month or year for a window), `name`, `release`, `release-earliest`, `rating`, `rating-lowest`, `shortest` or `longest`. `genre`, `decade`, `service` and `country` must be values listed by `/letterboxd/films/filters` (an unknown service would be ignored upstream, so it is rejected); `language` is a slug such as `japanese` and an unknown language is a 404. `decade`, `year` and `upcoming` are mutually exclusive.",
+        "operationId": "letterboxd-films",
+        "parameters": [
+          {
+            "description": "Sort, default popular",
+            "enum": [
+              "popular",
+              "name",
+              "release",
+              "release-earliest",
+              "rating",
+              "rating-lowest",
+              "shortest",
+              "longest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Popularity window, only with sort popular",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "Genre slug from /letterboxd/films/filters",
+            "in": "query",
+            "name": "genre",
+            "type": "string",
+            "x-example": "drama"
+          },
+          {
+            "description": "Decade 1870s to 2020s",
+            "in": "query",
+            "name": "decade",
+            "type": "string",
+            "x-example": "2010s"
+          },
+          {
+            "description": "Release year 1850 to 2100",
+            "in": "query",
+            "name": "year",
+            "type": "string",
+            "x-example": "1999"
+          },
+          {
+            "description": "Only upcoming films",
+            "in": "query",
+            "name": "upcoming",
+            "type": "boolean"
+          },
+          {
+            "description": "Streaming service slug from /letterboxd/films/filters",
+            "in": "query",
+            "name": "service",
+            "type": "string",
+            "x-example": "apple-tv-plus-us"
+          },
+          {
+            "description": "Production country slug from /letterboxd/films/filters",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "japan"
+          },
+          {
+            "description": "Primary language slug",
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "japanese"
+          },
+          {
+            "description": "Page number, 72 films a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Max films returned from the page, 1 to 72, default 72",
+            "in": "query",
+            "maximum": 72,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.filmsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Letterboxd films by sort and filter",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/films/filters": {
+      "get": {
+        "description": "Lists every value the `/letterboxd/films` filters accept, read live from letterboxd.com: the sorts (without the logged-in \"your\" sorts), popularity periods, the 19 genres, the decades 1870s to 2020s and whether Upcoming is offered, the year range, the streaming services of the region menu, and every production country with its ISO code and film count (about 247). Languages have no directory page: take a language slug from the language links `letterboxd_film` returns. Cached for six hours.",
+        "operationId": "letterboxd-films-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.filmsFiltersResponseDoc"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Letterboxd film browse filter values",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/list/{username}/{slug}": {
+      "get": {
+        "description": "Returns one page (100 films) of a public Letterboxd list with its header: title, credited owners, description (plain text and HTML), tags, published and updated times, total film count, exact like and clone counts, the boxd.it link, whether the list is ranked, and for each film its position, slug, title, year, URL, entry id and the owner's own star rating. `page_count` is the last page the pagination shows and `has_next_page` says whether `page` + 1 exists. Take `username` and `slug` from a list URL or from `/letterboxd/lists` and `/letterboxd/member/{username}/lists`.",
+        "operationId": "letterboxd-list",
+        "parameters": [
+          {
+            "description": "Username of the list's URL owner",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "official"
+          },
+          {
+            "description": "List slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "letterboxds-top-500-films"
+          },
+          {
+            "description": "Page number, 100 films a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.listResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd list and its films",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/lists": {
+      "get": {
+        "description": "Returns one page of letterboxd.com/lists/popular/, all time or for the week, month or year. Each list has its numeric id, slug, URL, title, the credited owners (username, display name, avatar), film count, the like and comment counts as the card prints them (abbreviated, for example 456K), the card's description, and the first films of the list. Pass `username` and `slug` to `/letterboxd/list/{username}/{slug}` for the films.",
+        "operationId": "letterboxd-lists",
+        "parameters": [
+          {
+            "description": "Popularity window; omit for all time",
+            "enum": [
+              "week",
+              "month",
+              "year"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.listsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Letterboxd's popular lists",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a member's public profile stats (films watched, lists, following/followers). No private data — everything is visible to a logged-out visitor.",
+        "operationId": "letterboxd-member",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd member's public profile stats",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/diary": {
+      "get": {
+        "description": "Returns one page (50 entries, newest first) of a member's public film diary: each entry has the viewing id, logged date (YYYY-MM-DD), film slug, title, release year, numeric film id, film and entry URLs, the member's rating of that viewing, the liked and rewatch flags, the viewing number of a rewatched film and the review link when the row has a review. Filter with year (and month, which requires year) to read one calendar period; has_next_page says whether an older page exists. A private or missing member is a 404.",
+        "operationId": "letterboxd-member-diary",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Only entries logged in this year, 1870 to 2100",
+            "in": "query",
+            "maximum": 2100,
+            "minimum": 1870,
+            "name": "year",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Only entries logged in this month, 1 to 12; requires year",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer",
+            "x-example": 11
+          },
+          {
+            "description": "Page number, 50 entries a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberDiaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Letterboxd member's film diary entries",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/film/{slug}/activity": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a member's activity for one film, newest first, as the \"Activity for film\" page on letterboxd.com lists it: each row has Letterboxd's own sentence (`summary`) and verb phrase (`action`, e.g. \"watched, liked and rated\", \"reviewed and rated\", \"liked\"), the stars given in that action, the diary date it logged (`watched_on`), and when it happened (`logged_at`, RFC 3339). `target_url` is the member's entry for the film, or another member's review when they liked a review; for a liked review, `review_author` and `review_rating` give that reviewer's name and stars (`rating` is only ever this member's own). An empty `entries` list means the member has no public activity for the film.",
+        "operationId": "letterboxd-member-film-activity",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Letterboxd film slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "caught-stealing"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberFilmActivityResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd member's activity for one film",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/films": {
+      "get": {
+        "description": "Returns one page (72 films) of a member's public film grid: `view=films` (everything the member logged, default) or `view=likes`. Each film has its slug, title, year, URL, Letterboxd film id, the member's own star rating (omitted when unrated) and whether the member liked it. `sort` is `release` (default, newest release first), `date` (when added), `date-earliest`, `entry-rating`, `entry-rating-lowest`, `longest`, `name`, `popular`, `rated-date`, `rated-date-earliest`, `rating`, `rating-lowest`, `release-earliest`, `shortest` or `shuffle`. Filters: `genre` and `decade` (values from `/letterboxd/films/filters`), `service`, and `rating` (the member's rating: 0.5 to 5 in half stars, an inclusive range like 3-4.5, or none). `total` is the count the page prints for the unfiltered grid. Private or missing members are a 404.",
+        "operationId": "letterboxd-member-films",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Grid, default films",
+            "enum": [
+              "films",
+              "likes"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string"
+          },
+          {
+            "description": "Sort, default release",
+            "enum": [
+              "release",
+              "date",
+              "date-earliest",
+              "entry-rating",
+              "entry-rating-lowest",
+              "longest",
+              "name",
+              "popular",
+              "rated-date",
+              "rated-date-earliest",
+              "rating",
+              "rating-lowest",
+              "release-earliest",
+              "shortest",
+              "shuffle"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Genre slug from /letterboxd/films/filters",
+            "in": "query",
+            "name": "genre",
+            "type": "string",
+            "x-example": "drama"
+          },
+          {
+            "description": "Decade 1870s to 2020s",
+            "in": "query",
+            "name": "decade",
+            "type": "string",
+            "x-example": "2010s"
+          },
+          {
+            "description": "Streaming service slug from /letterboxd/films/filters",
+            "in": "query",
+            "name": "service",
+            "type": "string",
+            "x-example": "amazon-usa"
+          },
+          {
+            "description": "The member's rating: 0.5 to 5, a range like 3-4.5, or none",
+            "in": "query",
+            "name": "rating",
+            "type": "string",
+            "x-example": "4"
+          },
+          {
+            "description": "Page number, 72 films a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberFilmsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the films a Letterboxd member logged or liked",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/followers": {
+      "get": {
+        "description": "Returns one page (25 members) of the members who follow a Letterboxd member: each row has the username, display name, profile and avatar URLs, the follower and following counts under the name and the member's films-watched, lists and films-liked table counts. has_next_page says whether another page exists. A private or missing member is a 404.",
+        "operationId": "letterboxd-member-followers",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Page number, 25 members a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberFollowersResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Letterboxd members who follow a member",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/following": {
+      "get": {
+        "description": "Returns one page (25 members) of the members a Letterboxd member follows: each row has the username, display name, profile and avatar URLs, the follower and following counts under the name and the member's films-watched, lists and films-liked table counts. has_next_page says whether another page exists. A private or missing member is a 404.",
+        "operationId": "letterboxd-member-following",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Page number, 25 members a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberFollowingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Letterboxd members a member follows",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/lists": {
+      "get": {
+        "description": "Returns one page of a member's /lists/ page: each list has its numeric id, slug, URL, title, owner, film count, the like and comment counts as the card prints them, the description and the first films. Pass a list's `slug` with the member's `username` to `/letterboxd/list/{username}/{slug}` for all its films. Private or missing members are a 404.",
+        "operationId": "letterboxd-member-lists",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Page number, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberListsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Letterboxd member's public lists",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/member/{username}/watchlist": {
+      "get": {
+        "description": "Returns one page (28 films) of a member's public /watchlist/ page: each film has its slug, title, year, URL, numeric film id and short lid, plus the member's display name, the watchlist total the heading prints and a has_next_page flag. Sort with the menu's public orders (added, added-earliest, name, popular, shuffle, release, release-earliest, rating, rating-lowest, shortest, longest, owner-diary, owner-diary-earliest, owner-rating, owner-rating-lowest); the login-only your-* orders are ignored by the upstream and rejected here. The watchlist genre, decade and service filters did not change the result in the 2026-11-30 replay and are not accepted. A private or missing member is a 404.",
+        "operationId": "letterboxd-member-watchlist",
+        "parameters": [
+          {
+            "description": "Letterboxd username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "dave"
+          },
+          {
+            "description": "Sort: added (when added, newest first, default), added-earliest, name, popular, shuffle, release, release-earliest, rating, rating-lowest, shortest, longest, owner-diary, owner-diary-earliest, owner-rating or owner-rating-lowest",
+            "enum": [
+              "added",
+              "added-earliest",
+              "name",
+              "popular",
+              "shuffle",
+              "release",
+              "release-earliest",
+              "rating",
+              "rating-lowest",
+              "shortest",
+              "longest",
+              "owner-diary",
+              "owner-diary-earliest",
+              "owner-rating",
+              "owner-rating-lowest"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "name"
+          },
+          {
+            "description": "Page number, 28 films a page, default 1",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.memberWatchlistResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Letterboxd member's public watchlist",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/options": {
+      "get": {
+        "description": "Lists every accepted value of the Letterboxd film members and reviews filters: the member tabs (`members`, `fans`, `likes`), the sorts each tab accepts, which tabs take a rating filter, the half-star rating values, the `none` value, the range syntax, and the reviews sorts. Values were verified against letterboxd.com. Makes no upstream request.",
+        "operationId": "letterboxd-options",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.optionsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the Letterboxd filter values",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/person/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a person's Letterboxd filmography by `slug`, ranked by popularity for one credit role. `role` is `actor` (default) or one of the crew roles Letterboxd prints on a film's Crew tab (the `role_slug` of letterboxd-film `crew`): director, writer, producer, executive-producer, editor, cinematography, composer, production-design, art-direction, costume-design, makeup, sound, visual-effects, special-effects, stunts, lighting, set-decoration, additional-directing, additional-photography, assistant-director, camera-operator, story and songs. `limit` defaults to 10 with a max of 50. The response has the person's name, role, and films with `slug`, title and Letterboxd URL.",
+        "operationId": "letterboxd-person",
+        "parameters": [
+          {
+            "description": "Letterboxd person slug",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "bong-joon-ho"
+          },
+          {
+            "description": "Credit role, default actor",
+            "enum": [
+              "actor",
+              "director",
+              "writer",
+              "producer",
+              "executive-producer",
+              "editor",
+              "cinematography",
+              "composer",
+              "production-design",
+              "art-direction",
+              "costume-design",
+              "makeup",
+              "sound",
+              "visual-effects",
+              "special-effects",
+              "stunts",
+              "lighting",
+              "set-decoration",
+              "additional-directing",
+              "additional-photography",
+              "assistant-director",
+              "camera-operator",
+              "story",
+              "songs"
+            ],
+            "in": "query",
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "description": "Max films, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.personResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd person's filmography",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/popular": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Letterboxd film chart ranked by popularity. Omit `period` for all-time, or set `day`, `week`, `month` or `year`. `genre` takes a genre slug, `decade` a value like `2010s`, and `limit` defaults to 10 with a max of 50. Each film has its `slug`, title and Letterboxd URL.",
+        "operationId": "letterboxd-popular",
+        "parameters": [
+          {
+            "description": "Popularity window, omit for all-time",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "Genre slug filter",
+            "in": "query",
+            "name": "genre",
+            "type": "string",
+            "x-example": "mystery"
+          },
+          {
+            "description": "Decade filter, e.g. 2010s",
+            "in": "query",
+            "name": "decade",
+            "type": "string",
+            "x-example": "2010s"
+          },
+          {
+            "description": "Max films, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.popularResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Letterboxd popularity-ranked film chart",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    },
+    "/letterboxd/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Letterboxd for films, people, lists and tags by `q`, required. `type` can be set to `film` to return films only; `limit` defaults to 10 with a max of 50. Fields vary by result type: films carry `slug` and `year`, people carry `slug` and `role`, lists carry `owner`, and tags carry only a title and URL.",
+        "operationId": "letterboxd-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "Parasite"
+          },
+          {
+            "description": "Optional result type filter",
+            "enum": [
+              "film"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Max results, default 10, max 50",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/letterboxd.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Letterboxd",
+        "tags": [
+          "letterboxd"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "letterboxd"
+    }
+  ]
+}
